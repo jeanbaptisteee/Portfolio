@@ -3,58 +3,343 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barataud Jean-Baptiste Portfolio</title>
-    
-    <link href="css/color.css" rel="stylesheet">
-    <link href="css/general.css" rel="stylesheet">
-    <link href="css/header.css" rel="stylesheet">
-    <link href="css/footer.css" rel="stylesheet">
-    <link href="css/accueil.css" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="autre/jb.png">
+    <title>Jean-Baptiste Barataud - Portfolio</title>
+    <meta name="description" content="Portfolio de Jean-Baptiste Barataud, étudiant développeur à SUPINFO Tours.">
+    <link rel="icon" href="images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="intro-overlay" id="overlay">
-        <video id="introVideo" playsinline>
-            <source src="autre/video-intro.mp4" type="video/mp4">
-            Ton navigateur ne supporte pas la vidéo.
-        </video>
-        <p id="messageClick" class="hack-text blink-text">CLIQUER POUR ENTRER</p>
-    </div>
 
-    <div class="footer-section">
-        <button id="theme-btn" onclick="toggleTheme()">MODE: DARK</button>
-        <button id="replay-btn" onclick="replaySystem()">[ RELANCE VIDEO ]</button>
-    </div>
+    <svg hidden>
+        <symbol id="envoyer" viewBox="0 0 24 24"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></symbol>
+        <symbol id="fleche" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
+        <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></symbol>
+        <symbol id="linkedin" viewBox="0 0 24 24"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></symbol>
+        <symbol id="mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M3 7l9 6l9 -6"/></symbol>
+        <symbol id="pc" viewBox="0 0 24 24"><path d="M3 19l18 0"/><path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8"/></symbol>
+        <symbol id="code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></symbol>
+        <symbol id="idee" viewBox="0 0 24 24"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></symbol>
+        <symbol id="ecole" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></symbol>
+        <symbol id="train" viewBox="0 0 24 24"><path d="M21 13c0 -3.87 -3.37 -7 -10 -7h-8"/><path d="M3 15h16a2 2 0 0 0 2 -2"/><path d="M3 6v5h17.5"/><path d="M3 11v4"/><path d="M8 11v-5"/><path d="M13 11v-4.5"/><path d="M3 19h18"/></symbol>
+        <symbol id="couches" viewBox="0 0 24 24"><path d="M12 4l-8 4l8 4l8 -4l-8 -4"/><path d="M4 12l8 4l8 -4"/><path d="M4 16l8 4l8 -4"/></symbol>
+        <symbol id="outil" viewBox="0 0 24 24"><path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5"/></symbol>
+        <symbol id="donnees" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></symbol>
+        <symbol id="lien" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></symbol>
+        <symbol id="guitare" viewBox="0 0 24 24"><path d="M16 18.5c2 -2.5 4 -6.5 4 -10.5c0 -2.946 -2.084 -4.157 -4.204 -4.654c-.864 -.23 -2.13 -.346 -3.796 -.346c-1.667 0 -2.932 .115 -3.796 .346c-2.12 .497 -4.204 1.708 -4.204 4.654c0 3.312 2 8 4 10.5c.297 .37 .618 .731 .963 1.081l.354 .347a3.9 3.9 0 0 0 5.364 0a14.05 14.05 0 0 0 1.319 -1.428"/></symbol>
+        <symbol id="sport" viewBox="0 0 24 24"><path d="M2 12h1"/><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2"/><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M9 12h6"/><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2"/><path d="M22 12h-1"/></symbol>
+        <symbol id="manette" viewBox="0 0 24 24"><path d="M12 5h3.5a5 5 0 0 1 0 10h-5.5l-4.015 4.227a2.3 2.3 0 0 1 -3.923 -2.035l1.634 -8.173a5 5 0 0 1 4.904 -4.019h3.4"/><path d="M14 15l4.07 4.284a2.3 2.3 0 0 0 3.925 -2.023l-1.6 -8.232"/><path d="M8 9v2"/><path d="M7 10h2"/><path d="M14 10h2"/></symbol>
+        <symbol id="cube" viewBox="0 0 24 24"><path d="M6 17.6l-2 -1.1v-2.5"/><path d="M4 10v-2.5l2 -1.1"/><path d="M10 4.1l2 -1.1l2 1.1"/><path d="M18 6.4l2 1.1v2.5"/><path d="M20 14v2.5l-2 1.12"/><path d="M14 19.9l-2 1.1l-2 -1.1"/><path d="M12 12l2 -1.1"/><path d="M18 8.6l2 -1.1"/><path d="M12 12l0 2.5"/><path d="M12 18.5l0 2.5"/><path d="M12 12l-2 -1.12"/><path d="M6 8.6l-2 -1.1"/></symbol>
+        <symbol id="applis" viewBox="0 0 24 24"><path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M14 7l6 0"/><path d="M17 4l0 6"/></symbol>
+        <symbol id="livre" viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></symbol>
+        <symbol id="marteau" viewBox="0 0 24 24"><path d="M11.414 10l-7.383 7.418a2.091 2.091 0 0 0 0 2.967a2.11 2.11 0 0 0 2.976 0l7.407 -7.385"/><path d="M18.121 15.293l2.586 -2.586a1 1 0 0 0 0 -1.414l-7.586 -7.586a1 1 0 0 0 -1.414 0l-2.586 2.586a1 1 0 0 0 0 1.414l7.586 7.586a1 1 0 0 0 1.414 0"/></symbol>
+        <symbol id="ticket" viewBox="0 0 24 24"><path d="M15 5l0 2"/><path d="M15 11l0 2"/><path d="M15 17l0 2"/><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2"/></symbol>
+        <symbol id="calendrier" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M16 3l0 4"/><path d="M8 3l0 4"/><path d="M4 11l16 0"/><path d="M8 15h2v2h-2l0 -2"/></symbol>
+        <symbol id="cv" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></symbol>
+    </svg>
 
-    <div class="contenu-site">
-        <h1 class="hack-text">Portfolio Barataud Jean-Baptiste<span class="cursor">_</span></h1>      
-        <h2 class="hack-text">INTERFACE_PRINCIPALE</h2>       
-        <div class="bento-grid">                   
-            <a href="html/liens.html" id="Lien" class="grid-box box-lien">
-                <h3 class="hack-text">LIENS</h3>
-                <p class="hack-text">> Accès aux réseaux...</p>
-            </a>
-            <a href="html/contact.html" id="contact" class="grid-box box-contact">
-                <h3 class="hack-text">CONTACT</h3>
-                <p class="hack-text">> Envoyer signal...</p>
-            </a>
-            <a href="html/Project.html" id="Projet" class="grid-box box-projet">
-                <h3 class="hack-text">PROJETS</h3>
-                <p class="hack-text">> Chargement des archives...</p>
-                <p class="hack-text">[====================] 100%</p>
-            </a>
-            <a href="html/moi.html" id="Propos" class="grid-box box-propos">
-                <h3 class="hack-text">À PROPOS</h3>
-                <p class="hack-text">> Identification du profil...</p>
-            </a>
+    <header>
+        <div class="contenu">
+            <a href="#accueil" class="logo">Jean-Baptiste Barataud</a>
+            <nav>
+                <a href="#moi">À propos</a>
+                <a href="#parcours">Parcours</a>
+                <a href="#projets">Projets</a>
+                <a href="#loisirs">Loisirs</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="accueil">
+            <div class="contenu">
+                <div class="intro">
+                    <p class="surtitre">Portfolio</p>
+                    <h1>Jean-Baptiste<br>Barataud</h1>
+                    <p>Étudiant développeur à SUPINFO Tours. Je fais des applications, des jeux, et des objets quand j'ai un fer à souder sous la main.</p>
+                    <div class="boutons">
+                        <a href="#contact" class="btn"><svg class="icone" aria-hidden="true"><use href="#envoyer"/></svg> Me contacter</a>
+                        <a href="CV.pdf" target="_blank" class="btn btn-clair"><svg class="icone" aria-hidden="true"><use href="#cv"/></svg> Ouvrir mon CV</a>
+                    </div>
+                    <div class="reseaux">
+                        <a href="https://github.com/jeanbaptisteee" target="_blank" aria-label="GitHub"><svg class="icone" aria-hidden="true"><use href="#github"/></svg></a>
+                        <a href="https://fr.linkedin.com/in/jean-baptiste-barataud" target="_blank" aria-label="LinkedIn"><svg class="icone" aria-hidden="true"><use href="#linkedin"/></svg></a>
+                        <a href="mailto:jeanbaptiste.barataud.pro@gmail.com" aria-label="Email"><svg class="icone" aria-hidden="true"><use href="#mail"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="portrait">
+                    <div class="photo">
+                        <img src="images/moi.webp" alt="Photo de Jean-Baptiste" width="860" height="946">
+                        <svg class="traits" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20 15 4M14 25 33 13M17 33l17 3"/></svg>
+                        <span class="etiquette dispo"><svg class="icone" aria-hidden="true"><use href="#calendrier"/></svg> Stage dès mi-juin 2027</span>
+                    </div>
+                    <div class="etiquettes">
+                        <span class="etiquette"><svg class="icone" aria-hidden="true"><use href="#pc"/></svg> Étudiant</span>
+                        <span class="etiquette"><svg class="icone" aria-hidden="true"><use href="#code"/></svg> Développeur</span>
+                        <span class="etiquette"><svg class="icone" aria-hidden="true"><use href="#idee"/></svg> Curieux</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="moi" class="contenu">
+            <div>
+                <h2>À propos</h2>
+                <p>Curieux de nature et véritable touche-à-tout, j'aime découvrir de nouvelles choses et enrichir mes compétences. Je suis convaincu que c'est en apprenant continuellement que l'on grandit, que l'on évolue et que l'on se dépasse.</p>
+                <p>Je cherche un stage à partir de mi-juin 2027, avec une alternance possible ensuite.</p>
+            </div>
+            <ul class="chiffres">
+                <li><svg class="icone" aria-hidden="true"><use href="#code"/></svg><strong>6</strong>projets à découvrir</li>
+                <li><svg class="icone" aria-hidden="true"><use href="#train"/></svg><strong>3</strong>applications faites à la SNCF</li>
+                <li><svg class="icone" aria-hidden="true"><use href="#ecole"/></svg><strong>2e</strong>année à SUPINFO</li>
+            </ul>
+        </section>
+
+        <div class="contenu deux">
+            <section id="parcours">
+                <h2>Parcours</h2>
+                <p class="sous-titre">Mes études et mes expériences.</p>
+                <ol>
+                    <li>
+                        <span class="date">Juin à août 2026</span>
+                        <div class="etape">
+                            <svg class="icone" aria-hidden="true"><use href="#train"/></svg>
+                            <div>
+                                <h3>Développeur d'application, stage</h3>
+                                <p>SNCF, Technicentre de Saint-Pierre-des-Corps. Trois applications Power Apps reliées à Dataverse, parties de vrais besoins des équipes.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="date">2025 à 2030</span>
+                        <div class="etape">
+                            <svg class="icone" aria-hidden="true"><use href="#ecole"/></svg>
+                            <div>
+                                <h3>Master of Engineering</h3>
+                                <p>SUPINFO Tours, 2e année <span class="en-cours">En cours</span></p>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="date">Août 2025</span>
+                        <div class="etape">
+                            <svg class="icone" aria-hidden="true"><use href="#ticket"/></svg>
+                            <div>
+                                <h3>Opérateur d'attraction</h3>
+                                <p>Family Park, travail d'été.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="date">2022 à 2025</span>
+                        <div class="etape">
+                            <svg class="icone" aria-hidden="true"><use href="#ecole"/></svg>
+                            <div>
+                                <h3>Bac STI2D, spécialité SIN</h3>
+                                <p>Lycée Grandmont, Tours.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="competences">
+                <h2>Compétences</h2>
+                <p class="sous-titre">Les langages et outils que j'utilise.</p>
+                <div class="tableau">
+                    <div class="ligne">
+                        <h3><svg class="icone" aria-hidden="true"><use href="#applis"/></svg> Applications et jeux</h3>
+                        <div class="logos">
+                            <img src="images/logos/c.svg" alt="C" title="C">
+                            <img src="images/logos/cplusplus.svg" alt="C++" title="C++">
+                            <img src="images/logos/csharp.svg" alt="C#" title="C#">
+                            <img src="images/logos/python.svg" alt="Python" title="Python">
+                        </div>
+                    </div>
+                    <div class="ligne">
+                        <h3><svg class="icone" aria-hidden="true"><use href="#code"/></svg> Web</h3>
+                        <div class="logos">
+                            <img src="images/logos/html5.svg" alt="HTML" title="HTML">
+                            <img src="images/logos/css3.svg" alt="CSS" title="CSS">
+                            <img src="images/logos/javascript.svg" alt="JavaScript" title="JavaScript">
+                            <img src="images/logos/typescript.svg" alt="TypeScript" title="TypeScript">
+                            <img src="images/logos/php.svg" alt="PHP" title="PHP">
+                            <img src="images/logos/laravel.svg" alt="Laravel" title="Laravel">
+                        </div>
+                    </div>
+                    <div class="ligne">
+                        <h3><svg class="icone" aria-hidden="true"><use href="#couches"/></svg> Outils</h3>
+                        <div class="logos">
+                            <img src="images/logos/git.svg" alt="Git" title="Git">
+                            <img src="images/logos/github.svg" alt="GitHub" title="GitHub">
+                            <img src="images/logos/figma.svg" alt="Figma" title="Figma">
+                            <img src="images/logos/unity.svg" alt="Unity" title="Unity">
+                            <img src="images/logos/arduino.svg" alt="Arduino" title="Arduino">
+                        </div>
+                    </div>
+                    <div class="ligne">
+                        <h3><svg class="icone" aria-hidden="true"><use href="#donnees"/></svg> Données</h3>
+                        <div class="logos">
+                            <span>SQL</span>
+                            <span>Dataverse</span>
+                            <span>Power Apps</span>
+                            <span>Power BI</span>
+                        </div>
+                    </div>
+                    <div class="ligne">
+                        <h3><svg class="icone" aria-hidden="true"><use href="#livre"/></svg> Langues</h3>
+                        <div class="logos">
+                            <span>Français</span>
+                            <span>Anglais B2</span>
+                            <span>Allemand, notions</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
 
-    </div>
+        <section id="projets" class="contenu">
+            <div class="titre-projets">
+                <div>
+                    <h2>Projets</h2>
+                    <p class="sous-titre">Des projets d'école et d'autres faits pour le plaisir.</p>
+                </div>
+                <button id="voir-tout" class="btn btn-clair" aria-expanded="false" aria-controls="grille">Voir tous mes projets</button>
+            </div>
 
-<script src="js/script.js"></script>
+            <div class="grille" id="grille">
+                <article>
+                    <div class="visuel">
+                        <img id="paysage" src="images/printemps.webp" alt="Décor du jeu des Amazones, printemps" loading="lazy">
+                        <span class="type">Jeu</span>
+                    </div>
+                    <div class="texte">
+                        <h3><a href="https://github.com/jeanbaptisteee/Game-of-Amazon-devoir-" target="_blank">Jeu des Amazones <svg class="icone" aria-hidden="true"><use href="#lien"/></svg></a></h3>
+                        <p>Jeu de plateau à deux ou contre l'ordinateur. Le décor change avec la saison, et ce site aussi :</p>
+                        <div class="saisons">
+                            <button data-saison="printemps" aria-pressed="true">Printemps</button>
+                            <button data-saison="ete" aria-pressed="false">Été</button>
+                            <button data-saison="automne" aria-pressed="false">Automne</button>
+                            <button data-saison="hiver" aria-pressed="false">Hiver</button>
+                        </div>
+                        <ul class="technos"><li>Python</li><li>Pygame</li></ul>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="visuel">
+                        <img src="images/esp32-montage.webp" alt="Module ESP32-CAM relié à sa batterie" loading="lazy">
+                        <span class="type">Électronique</span>
+                    </div>
+                    <div class="texte">
+                        <h3><a href="https://jeanbaptisteee.github.io/ESP32-CAM-Projet-Appareille-Photo/" target="_blank">Appareil photo ESP32-CAM <svg class="icone" aria-hidden="true"><use href="#lien"/></svg></a></h3>
+                        <p>Un mini appareil photo fait maison, du boîtier modélisé sous SolidWorks jusqu'à la soudure. Le site raconte toutes les étapes.</p>
+                        <ul class="technos"><li>ESP32</li><li>Impression 3D</li><li>HTML</li><li>CSS</li><li>JS</li></ul>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="visuel">
+                        <img src="images/cinema.webp" alt="Page d'accueil du site de cinéma" loading="lazy">
+                        <span class="type">Web</span>
+                    </div>
+                    <div class="texte">
+                        <h3><a href="https://jeanbaptisteee.github.io/cinema--devoir/" target="_blank">API Cinéma <svg class="icone" aria-hidden="true"><use href="#lien"/></svg></a></h3>
+                        <p>Un site qui va chercher les films dans une API, avec une recherche et une fiche par film.</p>
+                        <ul class="technos"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+                    </div>
+                </article>
+
+                <article class="plus">
+                    <div class="visuel">
+                        <pre>--- MATCH PRET ! ---
+Pikachu VS Dracofeu
+
+--- Tour de Pikachu (J1) ---
+[1: Phys][2: Magique][3: Soin]
+Degats: 7 | Dracofeu reste 533 PV</pre>
+                        <span class="type">Jeu</span>
+                    </div>
+                    <div class="texte">
+                        <h3><a href="https://github.com/jeanbaptisteee/Pok-mon-en-C" target="_blank">Jeu Pokémon <svg class="icone" aria-hidden="true"><use href="#lien"/></svg></a></h3>
+                        <p>Chacun choisit son Pokémon et on s'affronte dans le terminal, avec plusieurs types d'attaque.</p>
+                        <ul class="technos"><li>C</li></ul>
+                    </div>
+                </article>
+
+                <article class="plus">
+                    <div class="visuel">
+                        <svg class="icone" aria-hidden="true"><use href="#livre"/></svg>
+                        <span class="type">Jeu</span>
+                    </div>
+                    <div class="texte">
+                        <h3><a href="https://github.com/jeanbaptisteee/Visual-novel-" target="_blank">Visual novel <svg class="icone" aria-hidden="true"><use href="#lien"/></svg></a></h3>
+                        <p>Une enquête façon Ace Attorney, avec les univers de Day of the Tentacle et de Sam &amp; Max.</p>
+                        <ul class="technos"><li>Ren'Py</li></ul>
+                    </div>
+                </article>
+
+                <article class="plus">
+                    <div class="visuel">
+                        <svg class="icone" aria-hidden="true"><use href="#marteau"/></svg>
+                        <span class="type">En cours</span>
+                    </div>
+                    <div class="texte">
+                        <h3>Jeu de la taupe</h3>
+                        <p>Encore en construction.</p>
+                        <ul class="technos"><li>Python</li></ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="loisirs" class="contenu bloc">
+            <div>
+                <h2>En dehors du code</h2>
+                <p class="sous-titre">Ce que je fais quand l'ordi est éteint, ou presque.</p>
+                <ul>
+                    <li><svg class="icone" aria-hidden="true"><use href="#guitare"/></svg><h3>Guitare</h3>Jouer, composer et écouter beaucoup de musique.</li>
+                    <li><svg class="icone" aria-hidden="true"><use href="#cube"/></svg><h3>Impression 3D</h3>Modéliser une pièce et la voir sortir.</li>
+                    <li><svg class="icone" aria-hidden="true"><use href="#manette"/></svg><h3>Jeux</h3>Jeux vidéo et jeux de société.</li>
+                    <li><svg class="icone" aria-hidden="true"><use href="#sport"/></svg><h3>Sport</h3>M'entraîner et me vider la tête.</li>
+                </ul>
+            </div>
+            <div class="polaroids">
+                <img src="images/atelier1.webp" alt="Soudure du module ESP32-CAM" loading="lazy">
+                <img src="images/atelier2.webp" alt="Composants et fer à souder sur le plan de travail" loading="lazy">
+                <svg class="traits" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20 15 4M14 25 33 13M17 33l17 3"/></svg>
+            </div>
+        </section>
+
+        <section id="contact" class="contenu bloc">
+            <div>
+                <h2>Contact</h2>
+                <p>Un stage, une question ou un projet ? Écrivez-moi, je réponds en général sous 24h.</p>
+                <ul>
+                    <li><svg class="icone" aria-hidden="true"><use href="#mail"/></svg><a href="mailto:jeanbaptiste.barataud.pro@gmail.com">jeanbaptiste.barataud.pro@gmail.com</a></li>
+                    <li><svg class="icone" aria-hidden="true"><use href="#linkedin"/></svg><a href="https://fr.linkedin.com/in/jean-baptiste-barataud" target="_blank">Mon LinkedIn</a></li>
+                    <li><svg class="icone" aria-hidden="true"><use href="#github"/></svg><a href="https://github.com/jeanbaptisteee" target="_blank">Mon GitHub</a></li>
+                </ul>
+            </div>
+            <form action="https://formspree.io/f/xzdbyjqr" method="POST">
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" name="name" autocomplete="name" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+                <button type="submit" class="btn"><svg class="icone" aria-hidden="true"><use href="#envoyer"/></svg> Envoyer le message</button>
+                <p id="retour" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="contenu">
+        <p>Jean-Baptiste Barataud, Tours</p>
+        <a href="#accueil">Remonter</a>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
